@@ -1,0 +1,14 @@
+interface:
+  display_name: Adversarial Evaluation
+  short_description: Run a project-specific panel or check its setup for updates
+  default_prompt: Use $adversarial-evaluation to set up a panel for this project or
+    check its existing implementation for updates.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
