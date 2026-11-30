@@ -125,19 +125,30 @@ work assignment, including delegated assignments.
 ## 5. Give every leaf a SMART execution plan
 
 Read [project-record.md](references/project-record.md) when creating detailed
-plans or a resumable record. Populate every leaf with:
+plans or a resumable record. In the delivered plan, show five separately labeled
+SMART fields on every leaf in this order. Use a labeled block or a table with
+one column per field. A leaf may reference a shared dependency or assumption
+when the field explains how it applies to that leaf.
 
-- **Specific:** A concrete output, scope, inputs, and handoff requirements.
-- **Measurable:** Acceptance criteria, the method for checking each one, and the
-  evidence required. Use numeric thresholds or observable pass/fail conditions.
-- **Achievable:** Available resources, responsible executor or proposed role,
-  prerequisites, feasibility assumptions, and unresolved limitations.
-- **Relevant:** A clear contribution to its immediate parent and original goal.
-- **Time-bound:** A supplied deadline or clearly labeled proposed completion
-  window. Distinguish active effort, elapsed duration, external waits, and
-  dependency-based start conditions. State uncertainty in estimates.
-- **Execution:** An actionable sequence, dependencies, verification steps,
-  current status, and outputs or evidence as they become available.
+- **Specific:** What concrete output will exist, what is in scope, which inputs
+  will it use, and what will the next person or step receive?
+- **Measurable:** For each material requirement, state the test conditions and
+  method, the observable result that passes, and what evidence to record.
+  Use a numeric threshold when it matters or an observable pass/fail condition
+  when sufficient. A measurement without a pass condition remains provisional.
+- **Achievable:** Identify the executor or proposed role, available resources
+  and access, and blocking dependencies. Mark unconfirmed prerequisites and
+  state how they will be resolved.
+- **Relevant:** Name the requirement in the immediate parent or project goal
+  that this output satisfies and explain how the output contributes.
+- **Time-bound:** State when work can start and the supplied deadline or
+  proposed completion window. Record active effort, external waits, and elapsed
+  duration separately where they differ. State uncertainty in estimates.
+- **Execution:** Record the actionable sequence, dependencies, verification
+  steps, current status, and actual outputs or evidence as they become available.
+
+Keep any unresolved SMART field visible, label it Provisional, and state the
+concrete next step that will resolve it.
 
 Allow discovery leaves whose deliverable is evidence, a feasibility finding, or
 a justified decision. Define success by the quality of the investigation rather
@@ -154,8 +165,11 @@ Before relying on the plan, check:
 
 - Exact branching, leaf depth, counts, and unique membership.
 - Coverage of original requirements without duplicate ownership or filler.
-- Sufficient SMART detail, prerequisites, and checkable outputs for work about
-  to start; explicitly marked provisional or unexpanded work elsewhere.
+- Every planned leaf has all five labels and answers each field's prompt for
+  that leaf. Each material criterion names a test, an observable pass result,
+  and evidence. Time-bound states a start condition and completion window.
+  Unresolved fields are marked Provisional with a resolution step. Identify any
+  unexpanded branches explicitly.
 - Compatible interfaces and a dependency order that can actually progress.
   Separate reference/specification links from blocking completion links; trace
   blocking links to ensure there are no unresolved cycles or dates scheduled
@@ -170,8 +184,9 @@ this work in the schedule and resource estimate **without adding extra children
 that change N or M**. Interpret integration appropriately: assembly, synthesis,
 coordination, deployment, or activation, as the authorized project requires.
 
-For planning-only work, deliver the complete requested plan with assumptions and
-unresolved limits visible. Do not mark planned work as executed.
+For planning-only work, run the SMART check on every requested leaf before
+delivering the full plan. Keep assumptions and unresolved limits visible.
+Do not mark planned work as executed.
 
 ## 7. Execute, verify, and integrate upward
 
@@ -220,4 +235,8 @@ scope. During work, report meaningful progress and blockers. At a handoff or
 finish, give the actual result, plan or completion status, relevant deliverables,
 verification evidence, and remaining actions. Make the full leaf plans available
 in the response or a durable artifact; a few sample leaves are not a full plan.
+
+A follow-up about one leaf may show just that leaf. When saving or exporting the
+full plan after a follow-up, check every leaf in the resulting artifact against
+the same SMART format before delivery.
 Never imply that a structurally valid tree proves the work was completed.

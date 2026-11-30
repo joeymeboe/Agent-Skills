@@ -103,9 +103,32 @@ Next action:
 Material changes and affected dependents:
 ```
 
-Keep straightforward records concise. Combine fields in prose or a table if all
-the necessary information remains clear. State whether the leaf is fully planned
-or provisional. Use `complete` only for work with verified outputs.
+Keep leaf records concise. Use all five SMART labels in the same order on
+every leaf, either on separate labeled lines or in five dedicated table columns.
+Use the same format throughout the project record. Keep an unresolved field
+visible, mark it Provisional, and state what will resolve it. Use `complete`
+only for work with verified outputs.
+
+### Example leaf · Verify an Android update preserves work
+
+- **Specific** — Produce a device test record for the staged in-app upgrade.
+  Hand off the recorded device, build versions, and results to the release owner.
+- **Measurable** — Install the prior signed build, create an unfinished answer
+  and representative scores, review dates, and settings, then accept the staged
+  update. Pass when the candidate version is installed and every saved value
+  matches the pre-update record. Capture the before-and-after values.
+- **Achievable** — The QA owner needs a supported phone and both signed builds
+  on the approved staging channel. Confirm device and build access before the run.
+- **Relevant** — This satisfies the release parent's requirement to verify a
+  real upgrade with retained working state.
+- **Time-bound** — Start when both signed builds and the phone are available.
+  Allow a proposed 1–2 active hours and complete the check before promotion.
+  Track access waits separately.
+
+If the same leaf also checks launch performance and its threshold is unknown,
+add a Provisional criterion under Measurable. For example, have QA measure the
+prior build on the agreed test phone and define the allowed launch-time
+regression before evaluating the candidate.
 
 ## Parent integration record
 
