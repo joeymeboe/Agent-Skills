@@ -1,29 +1,35 @@
 ---
 name: brain-tree
-description: Recursively divide any project into exactly N pieces per split for M levels, give every lowest-level piece a SMART execution plan, and integrate verified results upward. Use when the user invokes Brain Tree, brain-tree, or asks for this N-by-M decomposition and assembly workflow for a project, investigation, document, process, or other objective. Accept plain positional inputs such as "Brain Tree 5 2"; N always comes first and M second. Derive the project and planning or execution scope from the surrounding request. Require both numerical settings; do not choose them silently.
+description: Recursively divide any project into exactly N pieces per split for M levels, give every lowest-level piece a SMART execution plan, and integrate verified results upward. Use when the user invokes Brain Tree, brain-tree, or asks for this N-by-M decomposition and assembly workflow for a project, investigation, document, process, or other objective. Accept two numbers in N M order, as in "Brain Tree 5 2", or "Brain Tree XX" to have the agent choose both settings. Derive the project and planning or execution scope from the surrounding request.
 ---
 
 # Brain Tree
 
 Build an exact decomposition tree, plan each leaf using SMART, and complete the
-authorized work through verified integration. Keep the user-facing interface to
-two numerical arguments:
+authorized work through verified integration. Accept a numeric pair or `XX`.
 
 ```text
 Brain Tree N M
 Brain Tree 5 2
+Brain Tree XX
 ```
 
 ## 1. Interpret the request
 
 - Accept the display name `Brain Tree` or skill name `brain-tree`, including a
   skill mention, without requiring `N=` or `M=` labels. Ignore ordinary differences
-  in capitalization and whitespace. Interpret the first argument as N and the
-  second as M. Treat a reply containing only two numbers as settings only when
-  the active conversation clearly establishes Brain Tree as their subject.
-- Require whole numbers with **N >= 2** and **M >= 1**. Do not swap, round, infer,
-  or silently default either value. Ask only for missing or invalid information.
-  Explain that N=1 and M=0 are outside this version's supported range.
+  in capitalization and whitespace. For numeric input, the first number is N
+  and the second is M. Treat a reply containing only two numbers or `XX` as
+  settings only when the active conversation establishes Brain Tree as the subject.
+- `XX` in place of both numbers explicitly delegates the choice to the agent.
+  Choose N (branches per split) and M (levels) to suit the project's scope and
+  complexity. State the chosen values and briefly explain why they fit. Proceed
+  without asking the user to supply or approve the settings.
+- Whether chosen by the agent or supplied by the user, N and M must be whole
+  numbers with **N >= 2** and **M >= 1**. Use the resolved numbers for the
+  tree-shape helper and project record. When the user supplies numbers,
+  preserve their order and values. If `XX` is absent, ask for any missing or
+  invalid settings. Do not swap, round or silently default them.
 - Identify the project from the invocation, supplied material, or the clearly
   active conversation. Do not mistake numbers in the project description for
   additional arguments. Ask which project only when the target is unresolved.
@@ -240,3 +246,7 @@ A follow-up about one leaf may show just that leaf. When saving or exporting the
 full plan after a follow-up, check every leaf in the resulting artifact against
 the same SMART format before delivery.
 Never imply that a structurally valid tree proves the work was completed.
+
+## Change log
+
+**December 11, 2026** — `Brain Tree XX` delegates both settings to the agent. Choose the number of branches per split (N) and the number of levels (M) to suit the project, state both values, and proceed without asking the user to supply or approve them.
