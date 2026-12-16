@@ -1,14 +1,15 @@
 ---
 name: brain-tree
-description: Recursively divide any project into exactly N pieces per split for M levels, give every lowest-level piece a SMART execution plan, and integrate verified results upward. Use when the user invokes Brain Tree, brain-tree, or asks for this N-by-M decomposition and assembly workflow for a project, investigation, document, process, or other objective. Accept two numbers in N M order, as in "Brain Tree 5 2", or "Brain Tree XX" to have the agent choose both settings. Derive the project and planning or execution scope from the surrounding request.
+description: Recursively divide any project into exactly N pieces per split for M levels, give every lowest-level piece a SMART execution plan, and integrate verified results upward. Use when the user invokes Brain Tree, Braintree, brain-tree, or asks for this N-by-M decomposition and assembly workflow for a project, investigation, document, process, or other objective. Choose both settings automatically for "Brain Tree" or "Brain Tree XX". Honor explicit N M settings such as "Brain Tree 5 2". Derive the project and planning or execution scope from the surrounding request.
 ---
 
 # Brain Tree
 
 Build an exact decomposition tree, plan each leaf using SMART, and complete the
-authorized work through verified integration. Accept a numeric pair or `XX`.
+authorized work through verified integration. Choose the size automatically unless the user supplies sizing arguments.
 
 ```text
+Brain Tree
 Brain Tree N M
 Brain Tree 5 2
 Brain Tree XX
@@ -16,20 +17,21 @@ Brain Tree XX
 
 ## 1. Interpret the request
 
-- Accept the display name `Brain Tree` or skill name `brain-tree`, including a
+- Accept `Brain Tree`, `Braintree`, or `brain-tree`, including a
   skill mention, without requiring `N=` or `M=` labels. Ignore ordinary differences
   in capitalization and whitespace. For numeric input, the first number is N
   and the second is M. Treat a reply containing only two numbers or `XX` as
   settings only when the active conversation establishes Brain Tree as the subject.
-- `XX` in place of both numbers explicitly delegates the choice to the agent.
+- When the user omits both sizing arguments, treat the invocation exactly like
+  `Brain Tree XX`. This applies with or without a project description.
   Choose N (branches per split) and M (levels) to suit the project's scope and
   complexity. State the chosen values and briefly explain why they fit. Proceed
   without asking the user to supply or approve the settings.
 - Whether chosen by the agent or supplied by the user, N and M must be whole
   numbers with **N >= 2** and **M >= 1**. Use the resolved numbers for the
   tree-shape helper and project record. When the user supplies numbers,
-  preserve their order and values. If `XX` is absent, ask for any missing or
-  invalid settings. Do not swap, round or silently default them.
+  preserve their order and values. If the user supplies a partial or invalid
+  size, ask only for the missing or invalid settings. Do not swap or round them.
 - Identify the project from the invocation, supplied material, or the clearly
   active conversation. Do not mistake numbers in the project description for
   additional arguments. Ask which project only when the target is unresolved.
@@ -248,5 +250,7 @@ the same SMART format before delivery.
 Never imply that a structurally valid tree proves the work was completed.
 
 ## Change log
+
+**December 15, 2026** — `Brain Tree` now chooses both settings automatically, just like `Brain Tree XX`.
 
 **December 11, 2026** — `Brain Tree XX` delegates both settings to the agent. Choose the number of branches per split (N) and the number of levels (M) to suit the project, state both values, and proceed without asking the user to supply or approve them.
